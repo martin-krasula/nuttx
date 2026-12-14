@@ -795,7 +795,8 @@ static void afec_reset(struct adc_dev_s *dev)
 
   /* Configure Mode Register */
 
-  uint32_t afec_mr = AFEC_MR_STARTUP_64 | AFEC_MR_PRESCAL(2) | AFEC_MR_ONE;
+  uint32_t afec_mr = AFEC_MR_STARTUP_64 | AFEC_MR_PRESCAL(7) |
+                    AFEC_MR_TRANSFER(2) | AFEC_MR_ONE;
   afec_putreg(priv, SAM_AFEC_MR_OFFSET, afec_mr);
 
   /* Configure Extended Mode register */
